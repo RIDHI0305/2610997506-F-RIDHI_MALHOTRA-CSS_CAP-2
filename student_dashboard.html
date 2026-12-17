@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Academic Performance Dashboard</title>
+
+<style>
+body {
+    background-color: lightblue;
+    font-family: Arial;
+}
+
+h1 {
+    text-align: center;
+    color: navy;
+    font-size: 28px;
+}
+
+form {
+    background-color: white;
+    width: 80%;
+    margin: auto;
+    padding: 20px;
+    border: 2px solid navy;
+    border-radius: 10px;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.section {
+    flex: 1;
+}
+
+input, select {
+    padding: 5px;
+    margin: 8px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+
+input:hover {
+    border-color: blue;
+}
+
+button {
+    background-color: navy;
+    color: white;
+    width: 150px;
+    height: 40px;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: green;
+}
+
+#result {
+    color: darkgreen;
+    font-weight: bold;
+    white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Student Academic Performance Dashboard</h1>
+
+<center>
+<p>Name: Ridhi Malhotra</p>
+<p>Roll No: 2610997506</p>
+</center>
+
+<form onsubmit="calculate(event)" novalidate>
+
+<div class="container">
+
+<div class="section">
+
+<h2>Student Details</h2>
+
+Student Name:
+<input type="text" id="name"
+placeholder="Enter name" required><br>
+
+Student ID:
+<input type="number" id="sid" min="1" required><br>
+
+Course:
+<select id="course">
+    <option>BCA AI ML</option>
+    <option>BBA</option>
+    <option>B.Tech</option>
+</select>
+
+<p>Gender:</p>
+
+<input type="radio" name="gender" value="Male"> Male
+<input type="radio" name="gender" value="Female" checked> Female
+
+<p>Subjects:</p>
+
+<input type="checkbox" name="subject" value="CST" checked> CST
+<input type="checkbox" name="subject" value="Python" checked> Python
+<input type="checkbox" name="subject" value="BCPS" checked> BCPS
+
+</div>
+
+<div class="section">
+
+<h2>Enter Marks</h2>
+
+CST:
+<input type="number" id="m1" min="0" max="100" required><br>
+
+Python:
+<input type="number" id="m2" min="0" max="100" required><br>
+
+BCPS:
+<input type="number" id="m3" min="0" max="100" required><br>
+
+</div>
+</div>
+
+<br>
+
+<button type="submit">Calculate Result</button>
+
+<h2>Academic Result</h2>
+<p id="result"></p>
+
+</form>
+
+<script>
+
+alert("Welcome to Student Academic Dashboard");
+
+document.getElementById("name").value =
+prompt("Enter student name:") || "";
+
+function calculate(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let id = document.getElementById("sid").value;
+    let course = document.getElementById("course").value;
+
+    let gender = document.querySelector(
+        'input[name="gender"]:checked').value;
+
+    let subjects = [];
+
+    document.querySelectorAll(
+        'input[name="subject"]:checked').forEach(s => {
+        subjects.push(s.value);
+    });
+
+    let a = document.getElementById("m1").valueAsNumber;
+    let b = document.getElementById("m2").valueAsNumber;
+    let c = document.getElementById("m3").valueAsNumber;
+
+    let result = document.getElementById("result");
+
+    if (name == "" || id == "" || Number(id) < 1) {
+        result.textContent = "Enter valid student details.";
+        return;
+    }
+
+    if (isNaN(a) || isNaN(b) || isNaN(c) ||
+        a < 0 || a > 100 ||
+        b < 0 || b > 100 ||
+        c < 0 || c > 100) {
+
+        result.textContent = "Invalid Marks";
+        return;
+    }
+
+    if (!confirm("Do you want to calculate result?")) {
+        return;
+    }
+
+    let total = a + b + c;
+    let average = total / 3;
+    let grade;
+
+    let pass = a >= 40 && b >= 40 && c >= 40;
+
+    if (!pass) {
+        grade = "F";
+    }
+    else if (average >= 90) {
+        grade = "A+";
+    }
+    else if (average >= 80) {
+        grade = "A";
+    }
+    else if (average >= 70) {
+        grade = "B";
+    }
+    else if (average >= 60) {
+        grade = "C";
+    }
+    else {
+        grade = "D";
+    }
+
+    let eligibility = pass ?
+        "Eligible for next semester" :
+        "Not eligible for next semester";
+
+    result.textContent =
+        "Name: " + name +
+        "\nStudent ID: " + id +
+        "\nCourse: " + course +
+        "\nGender: " + gender +
+        "\nSubjects: " + subjects.join(", ") +
+        "\nTotal Marks: " + total +
+        "\nAverage Marks: " + average.toFixed(2) +
+        "\nGrade: " + grade +
+        "\nResult: " + (pass ? "Pass" : "Fail") +
+        "\n" + eligibility;
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Store Billing System</title>
+</head>
+<body>
+
+<h1>Shopping Store Billing System</h1>
+<p>Name: Ridhi Malhotra</p>
+<p>Roll No: 2610997506</p>
+
+<script>
+
+    
+    let customerName = prompt("Enter customer name:");
+
+    
+    let purchaseAmount = Number(prompt("Enter purchase amount:"));
+
+    
+    let isPremium = confirm("Are you a premium member?");
+
+    
+    let coupon = null;
+
+    
+    let billNumber;
+
+    
+    let customer = {
+        name: customerName,
+        premium: isPremium
+    };
+
+    
+    let discounts = [0, 10, 20];
+
+    
+    let eligible = purchaseAmount >= 2000;
+
+    
+    let premiumEligible = isPremium && eligible;
+
+    
+    let discountRate = premiumEligible ? discounts[2] :
+                       eligible ? discounts[1] : discounts[0];
+
+    
+    let discountAmount = purchaseAmount * discountRate / 100;
+
+    let finalAmount = purchaseAmount;
+
+   
+    finalAmount -= discountAmount;
+
+    let membership = customer.premium ? "Premium" : "Regular";
+
+    
+    alert(
+        "SHOPPING STORE BILL\n\n" +
+        "Customer Name: " + customer.name + "\n" +
+        "Purchase Amount: Rs. " + purchaseAmount + "\n" +
+        "Membership: " + membership + "\n" +
+        "Discount: " + discountRate + "%\n" +
+        "Discount Amount: Rs. " + discountAmount + "\n" +
+        "Final Payable Amount: Rs. " + finalAmount
+    );
+
+</script>
+
+</body>
+</html>

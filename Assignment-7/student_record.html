@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Record Management</title>
+</head>
+<body>
+
+<h1>Student Record Management System</h1>
+<p>Name: Ridhi Malhotra</p>
+<p>Roll No: 2610997506</p>
+
+<script>
+let students = [
+    {id: 1, name: "Ridhi", marks: 85, attendance: 90},
+    {id: 2, name: "Simran", marks: 55, attendance: 75},
+    {id: 3, name: "Anjali", marks: 78, attendance: 85},
+    {id: 4, name: "Priya", marks: 65, attendance: 80},
+    {id: 5, name: "Riya", marks: 45, attendance: 70}
+];
+
+
+let student = students.find(s => s.id == 3);
+console.log("Student ID 3:", student);
+
+
+let names = students.map(s => s.name);
+console.log("Names:", names);
+
+
+let result = students.filter(s => s.marks >= 60);
+console.log("Marks above or equal to 60:", result);
+
+
+students.forEach(s => {
+    console.log(s.name, s.marks);
+});
+
+
+let total = students.reduce((sum, s) => sum + s.marks, 0);
+console.log("Total Marks:", total);
+
+
+let average = students.reduce((sum, s) => sum + s.marks, 0);
+average = average / students.length;
+console.log("Average Marks:", average);
+
+</script>
+</body>
+</html>

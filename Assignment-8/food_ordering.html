@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Ordering System</title>
+</head>
+<body>
+
+<h1>Online Food Ordering and Billing System</h1>
+<p>Name: Ridhi Malhotra</p>
+<p>Roll No: 2610997506</p>
+
+<script>
+
+let food = [
+    {id: 1, name: "Pizza", price: 250, available: true},
+    {id: 2, name: "Burger", price: 100, available: true},
+    {id: 3, name: "Pasta", price: 150, available: true},
+    {id: 4, name: "Sandwich", price: 80, available: false},
+    {id: 5, name: "Momos", price: 120, available: true}
+];
+
+let coupon = null;
+let orderNumber;
+
+let customer = prompt("Enter customer name:");
+
+let id = Number(prompt("Select food ID:\n1. Pizza\n2. Burger\n3. Pasta\n4. Sandwich\n5. Momos"));
+
+let quantity = Number(prompt("Enter quantity:"));
+
+let member = confirm("Are you a registered member?");
+
+
+let item = food.find(f => f.id == id);
+console.log("Selected food:", item);
+
+
+let names = food.map(f => f.name);
+console.log("Food Names:", names);
+
+
+let cheapFood = food.filter(f => f.price < 200);
+console.log("Food below Rs. 200:", cheapFood);
+
+
+food.forEach(f => {
+    if (f.available) {
+        console.log(f.name, f.price);
+    }
+});
+
+
+let menuTotal = food.reduce((sum, f) => sum + f.price, 0);
+console.log("Total Menu Value:", menuTotal);
+
+
+if (item && item.available && quantity > 0) {
+
+    let total = item.price * quantity;
+
+    let discount = total >= 500 && member ? total * 0.15 :
+                   total >= 500 ? total * 0.05 : 0;
+
+    let finalAmount = total;
+    finalAmount -= discount;
+
+    alert("FOOD ORDER BILL" +
+          "\nCustomer Name: " + customer +
+          "\nFood Item: " + item.name +
+          "\nQuantity: " + quantity +
+          "\nTotal Amount: Rs. " + total +
+          "\nDiscount: Rs. " + discount +
+          "\nFinal Amount: Rs. " + finalAmount);
+}
+else {
+    alert("Invalid order or food unavailable.");
+}
+
+</script>
+</body>
+</html>
